@@ -1,0 +1,36 @@
+# ── Secrets & credentials ──
+config/settings.yaml
+config/acl.json
+.env
+*.pem
+
+# ── Data & runtime ──
+data/
+logs/
+*.log
+traces.jsonl
+cache/
+
+# ── Large imported files ──
+docs/novel.txt
+
+# ── IDE ──
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+env/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── OS ──
+.DS_Store
+Thumbs.db

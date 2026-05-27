@@ -1,0 +1,45 @@
+# Modular RAG MCP Server - Example Configuration
+# Copy to config/settings.yaml and fill in your API keys.
+
+llm:
+  provider: "deepseek"       # openai, azure, deepseek, ollama
+  model: "deepseek-chat"
+  api_key: "sk-your-key-here"
+  temperature: 0.0
+  max_tokens: 4096
+
+embedding:
+  provider: "openai"         # openai, azure, ollama, qwen
+  model: "BAAI/bge-large-zh-v1.5"
+  dimensions: 1024
+  api_key: "your-embedding-api-key"
+  base_url: "https://api.siliconflow.cn/v1"
+
+vector_store:
+  provider: "chroma"
+  persist_directory: "./data/db/chroma"
+  collection_name: "knowledge_hub"
+
+retrieval:
+  dense_top_k: 20
+  sparse_top_k: 20
+  fusion_top_k: 10
+  rrf_k: 60
+
+rerank:
+  enabled: false
+  provider: "llm"
+  model: "deepseek-chat"
+  top_k: 5
+
+ingestion:
+  chunk_size: 400
+  chunk_overlap: 80
+  splitter: "recursive"
+  batch_size: 20
+
+observability:
+  log_level: "INFO"
+  trace_enabled: true
+  trace_file: "./logs/traces.jsonl"
+  structured_logging: true
